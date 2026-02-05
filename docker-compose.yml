@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # MySQL Database Service
+  mysql:
+    image: mysql:8.0
+    container_name: foodtruck-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: food_truck_db
+      MYSQL_USER: foodtruck
+      MYSQL_PASSWORD: password123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - foodtruck-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "foodtruck", "-ppassword123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Spring Boot Backend Service (we'll use this later)
+  backend:
+    build: ./backend
+    container_name: foodtruck-api
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/food_truck_db
+      SPRING_DATASOURCE_USERNAME: foodtruck
+      SPRING_DATASOURCE_PASSWORD: password123
+    ports:
+      - "8080:8080"
+    networks:
+      - foodtruck-network
+    restart: on-failure
+
+# Named volumes for data persistence
+volumes:
+  mysql-data:
+    driver: local
+
+# Network for services to communicate
+networks:
+  foodtruck-network:
+    driver: bridge

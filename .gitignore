@@ -1,0 +1,47 @@
+# ============================================
+# Backend - Java/Spring Boot
+# ============================================
+
+# Compiled files
+backend/target/
+*.class
+
+# Maven
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+
+# IDE files
+backend/.idea/
+backend/*.iml
+backend/.vscode/
+.DS_Store
+
+# Logs
+*.log
+
+# Environment files
+*.env
+
+# ============================================
+# Database
+# ============================================
+
+# Don't commit database data
+mysql-data/
+
+# ============================================
+# Node/Frontend (if you add build tools later)
+# ============================================
+
+node_modules/
+frontend/dist/
+frontend/build/
+
+# ============================================
+# OS Files
+# ============================================
+
+.DS_Store
+Thumbs.db
+desktop.ini

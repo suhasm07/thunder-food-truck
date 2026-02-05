@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thunder Food Truck - Order Now</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🚚 Thunder Rolls Food Truck</h1>
+            <p class="tagline">Delicious Rolls, Burgers & More!</p>
+            <button class="cart-icon" onclick="showCart()">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </button>
+        </header>
+
+        <!-- Category Filter -->
+        <div class="category-filter">
+            <button class="category-btn" onclick="filterByCategory('all')">All</button>
+            <button class="category-btn" onclick="filterByCategory('Rolls - Veg')">Veg Rolls</button>
+            <button class="category-btn" onclick="filterByCategory('Rolls - Non Veg')">Non-Veg Rolls</button>
+            <button class="category-btn" onclick="filterByCategory('Burger - Veg')">Veg Burgers</button>
+            <button class="category-btn" onclick="filterByCategory('Burger - Non Veg')">Non-Veg Burgers</button>
+            <button class="category-btn" onclick="filterByCategory('Beverages')">Beverages</button>
+            <button class="category-btn" onclick="filterByCategory('Pasta')">Pasta</button>
+        </div>
+
+        <!-- Menu Display -->
+        <div id="menu-section" class="menu-grid">
+            <!-- Menu items will be loaded here dynamically -->
+            <div class="loading">Loading menu...</div>
+        </div>
+
+        <!-- Cart Modal -->
+        <div id="cart-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Your Order</h2>
+                    <span class="close" onclick="closeCart()">&times;</span>
+                </div>
+                <div id="cart-items" class="cart-items">
+                    <p class="empty-cart">Your cart is empty</p>
+                </div>
+                <div class="cart-total">
+                    <strong>Total: ₹<span id="cart-total">0.00</span></strong>
+                </div>
+                <div class="checkout-form">
+                    <input type="text" id="customer-name" placeholder="Your Name *" required>
+                    <textarea id="special-instructions" placeholder="Special instructions (optional)" rows="3"></textarea>
+                    <button onclick="placeOrder()" class="checkout-btn">Place Order</button>
+                </div>
+            </div>
+        </div>
+        <!-- Order Confirmation Modal -->
+        <div id="confirmation-modal" class="modal">
+            <div class="modal-content confirmation">
+                <h2>✅ Order Confirmed!</h2>
+                <div class="order-details">
+                    <p class="order-number">Order Number</p>
+                    <p class="order-number-value" id="order-number"></p>
+                    <p class="customer-greeting">Thank you, <span id="confirmed-name"></span>!</p>
+                    <p class="order-message">Your order will be ready soon.</p>
+                    <p class="order-total">Total: ₹<span id="confirmed-total"></span></p>
+                </div>
+                <button onclick="closeConfirmation()" class="checkout-btn">Close</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Thunder Food Truck | Nagasandra, Karnataka</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
